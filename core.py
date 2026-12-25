@@ -6,7 +6,7 @@ ROOT = Path(__file__).parent
 
 def load():
     db = sqlite3.connect(":memory:", check_same_thread=False)
-    z = zipfile.ZipFile(ROOT / "data/zippto.zip")
+    z = zipfile.ZipFile(ROOT / "zippto.zip")
     for n in z.namelist():
         if n.endswith(".csv"):
             pd.read_csv(io.BytesIO(z.read(n))).to_sql(Path(n).stem, db, index=False)
